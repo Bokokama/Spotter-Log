@@ -606,6 +606,10 @@
       else if (currentAttributeFilter === 'active') matchAttr = (statLower === 'active');
       else if (currentAttributeFilter === 'planned') matchAttr = (statLower === 'planned');
       else if (currentAttributeFilter === 'retired') matchAttr = (statLower === 'retired');
+            else if (currentAttributeFilter === 'flyteam') {
+        const u = userData[item.reg];
+        matchAttr = !!(u && u.url && u.url.trim() !== '');
+      }
 
       return matchCol && matchAttr;
     }
